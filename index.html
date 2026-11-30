@@ -1625,6 +1625,7 @@ $('#botnav').onclick = e => {
   show(b.dataset.p, b.dataset.p !== 'home');
 };
 $('#goAdmin').onclick = () => show('admin');
+$('#p-home').onclick = e => { const b = e.target.closest('[data-p]'); if (b) show(b.dataset.p); };
 $('#homeAcct').onclick = () => show('account');
 $('#tiles').onclick = e => { const b = e.target.closest('[data-p]'); if (b) show(b.dataset.p); };
 $('#p-explore').onclick = e => { const b = e.target.closest('[data-p]'); if (b) show(b.dataset.p); };
