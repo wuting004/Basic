@@ -311,6 +311,9 @@ body.on-home header{padding-top:59px!important}
 
 /* ===== 排除按下時的方形底色（手繪橢圓按鈕） ===== */
 .scribble,.scribble:hover,.scribble:focus,.scribble:active,.scribble:focus-visible{background:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
+
+/* ===== 抓寶畫面：隱藏底部導覽 ===== */
+body.ar-open #botnav{display:none!important}
 </style>
 </head>
 <body>
@@ -855,6 +858,7 @@ async function openAR(id) {
   arHeading = (bearingTo(s) + 150) % 360;          // 一開始怪獸不在畫面中，需要轉身找
   $('#arMon').innerHTML = artSvg(s.name, false);
   $('#ar').classList.remove('hide');
+  document.body.classList.add('ar-open');
   chime([660, 880]);
   window.addEventListener('deviceorientation', onOri);
   if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
@@ -874,6 +878,7 @@ function closeAR() {
   if (arStream) { arStream.getTracks().forEach(t => t.stop()); arStream = null; }
   window.removeEventListener('deviceorientation', onOri);
   $('#ar').classList.add('hide'); arSpot = null; arTarget = null;
+  document.body.classList.remove('ar-open');
 }
 async function composePhoto() {
   const cv = $('#arCv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
